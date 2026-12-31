@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard Trails</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1736ff;--lime:#d8ff3e;--ink:#06081a;--white:#f4f6ff;--big:'Bebas Neue',Impact,sans-serif;--hand:'Caveat',cursive}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--blue);color:var(--white);font:16px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+h2{font:clamp(56px,11vw,150px)/.9 var(--big);letter-spacing:.01em}
+button{font:700 14px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;border:2px solid currentColor;background:none;color:inherit;padding:10px 18px}
+button:hover{background:var(--lime);color:var(--ink)}:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.ph{position:relative;overflow:hidden;background:linear-gradient(160deg,#4a63ff,#0a1270)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .5s}
+.tripbtn{position:fixed;right:18px;top:18px;z-index:20;background:var(--lime);color:var(--ink);border-color:var(--ink);transform:rotate(3deg);box-shadow:6px 6px 0 var(--ink)}
+
+.hero{height:100vh;min-height:620px;position:relative;overflow:hidden;background:var(--ink)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.3s;background:center/cover}.slide.on{opacity:1;animation:ken 8s linear forwards}@keyframes ken{from{transform:scale(1.02)}to{transform:scale(1.18)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#06081add,transparent 60%,#06081a66)}
+.heroText{position:absolute;z-index:2;left:4vw;right:4vw;bottom:110px}
+.heroText p{font:700 clamp(28px,4vw,46px) var(--hand);color:var(--lime);transform:rotate(-3deg)}
+.heroText h1{font:clamp(90px,19vw,290px)/.82 var(--big)}
+.thumbs{position:absolute;z-index:3;bottom:20px;left:4vw;right:4vw;display:flex;gap:8px;overflow-x:auto}
+.thumbs button{white-space:nowrap;border-width:0 0 3px;border-color:#fff5;background:none}.thumbs button.on{border-color:var(--lime);color:var(--lime)}
+
+.strips{background:var(--lime);padding:26px 0;transform:rotate(-3deg) scale(1.06);position:relative;z-index:2;overflow:hidden}
+.strip{display:flex;width:max-content;animation:slide 60s linear infinite;margin:8px 0}.strip.rev{animation-direction:reverse}
+.strip:hover{animation-play-state:paused}@keyframes slide{to{transform:translateX(-50%)}}
+.strip .ph{width:280px;height:180px;margin-right:16px;border:8px solid #fff;border-bottom-width:30px;transform:rotate(-2deg)}.strip .ph:nth-child(even){transform:rotate(2deg)}
+
+section.pad{padding:120px 4vw}
+.fan{display:flex;gap:8px;height:560px;margin-top:40px}
+.fan button{flex:1;min-width:0;position:relative;border:0;padding:0;transition:flex .6s;text-align:left;color:#fff}
+.fan button span{position:absolute;left:14px;bottom:14px;font:30px var(--big);writing-mode:vertical-rl;text-shadow:0 2px 12px #000}
+.fan button.on{flex:6}.fan button.on span{writing-mode:horizontal-tb;font-size:clamp(34px,5vw,70px)}
+
+.world{background:var(--ink)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}.filters button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:34px}
+.ticket{background:var(--white);color:var(--ink);border-radius:18px;overflow:hidden;transform:rotate(-1.2deg);transition:transform .3s}.ticket:nth-child(even){transform:rotate(1.2deg)}
+.ticket:hover{transform:rotate(0) scale(1.04)}.ticket[hidden]{display:none}.ticket .ph{height:320px}.ticket:hover img,.wall .ph:hover img{transform:scale(1.1)}
+.stub{padding:16px 18px;border-top:3px dashed var(--blue)}.stub h3{font:40px/1 var(--big)}.stub small{display:block;margin-bottom:12px;color:#556}
+.stub button{width:100%;color:var(--blue)}.stub button.added{background:var(--blue);color:#fff}
+
+.wall{columns:4 240px;column-gap:14px;margin-top:40px}
+.wall button{display:block;width:100%;border:0;padding:0;margin-bottom:14px;break-inside:avoid}
+
+aside{position:fixed;inset:0 0 0 auto;width:min(400px,100%);z-index:30;background:var(--lime);color:var(--ink);padding:26px;overflow-y:auto;transform:translateX(110%);visibility:hidden;transition:.35s}aside.open{transform:none;visibility:visible}
+aside h3{font:56px var(--big)}.stop{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed var(--ink);padding:12px 0}
+input{width:100%;padding:12px;margin:6px 0;border:2px solid var(--ink);font:inherit;background:#fff}
+dialog{margin:auto;border:10px solid #fff;border-bottom-width:16px;padding:0;background:#fff;max-width:92vw;text-align:center}dialog img{display:block;max-width:100%;max-height:74vh}dialog p{font:700 30px var(--hand);color:var(--ink)}dialog button{color:var(--ink);margin:6px}dialog::backdrop{background:#06081aee}
+footer{padding:80px 4vw 40px;text-align:center}footer details{font-size:12px;opacity:.7;margin-top:20px}footer a{color:inherit;margin:0 5px}
+@media(max-width:700px){.fan{flex-direction:column;height:760px}.fan button span,.fan button.on span{writing-mode:horizontal-tb;font-size:30px}section.pad{padding:80px 4vw}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button class="tripbtn" id="openTrip">My trip (<span id="count">0</span>)</button>
+
+<header class="hero" id="hero">
+  <div class="heroText"><p>pack light, go far</p><h1 id="place">TAJ MAHAL</h1></div>
+  <div class="thumbs" id="thumbs"></div>
+</header>
+<div class="strips" aria-hidden="true"><div class="strip" id="s1"></div><div class="strip rev" id="s2"></div></div>
+
+<section class="pad"><h2>Pick your<br>mood</h2><div class="fan" id="fan"></div></section>
+
+<section class="pad world"><h2>Where next?</h2><div class="filters" id="filters"></div><div class="tickets" id="tickets"></div></section>
+
+<section class="pad"><h2>The photo<br>wall</h2><div class="wall" id="wall"></div></section>
+
+<footer><h2>See you out there.</h2><details><summary>Photo credits</summary><p id="credits"></p></details></footer>
+
+<aside id="trip" aria-label="My trip"><button id="closeTrip">Close</button><h3>My trip</h3><div id="stops"></div>
+  <form id="form"><input id="name" placeholder="Your name" aria-label="Your name" required><input id="month" type="month" aria-label="Travel month" required><button>Plan my trip</button></form><p id="msg" role="status"></p></aside>
+<dialog id="box"><img id="big" alt=""><p id="caption"></p><button id="prev">← Previous</button><button id="closeBox">Close</button><button id="next">Next →</button></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const nice = a => a.replace(/_/g, ' ');
+const used = new Set(), lookups = {};
+const summary = a => lookups[a] ??= fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(a)).then(r => r.ok ? r.json() : null).catch(() => null);
+
+// load a picture at the wanted width, falling back to the small one
+async function source(article, width) {
+  const small = (await summary(article))?.thumbnail?.source;
+  if (!small) return null;
+  const load = src => new Promise(done => { const i = new Image(); i.onload = () => done(src); i.onerror = () => done(null); i.src = src; });
+  return await load(small.replace(/\/\d+px-/, `/${width}px-`)) || small;
+}
+// only load photos when they come near the screen
+const watcher = new IntersectionObserver(list => list.forEach(async e => {
+  if (!e.isIntersecting) return;
+  watcher.unobserve(e.target);
+  const src = await source(e.target.dataset.a, 500);
+  if (!src) return;
+  const img = new Image(); img.src = src; img.alt = nice(e.target.dataset.a);
+  if (e.target.classList.contains('natural')) { img.style.position = 'static'; img.style.height = 'auto'; img.style.display = 'block'; e.target.style.height = 'auto'; }
+  e.target.append(img);
+}), { rootMargin: '500px' });
+function photo(tag, article, cls = '') {
+  const b = document.createElement(tag);
+  b.className = 'ph ' + cls; b.dataset.a = article; used.add(article); watcher.observe(b);
+  return b;
+}
+
+// hero slideshow
+const heroes = ['Taj_Mahal', 'Pangong_Tso', 'Santorini', 'Mount_Fuji', 'Machu_Picchu', 'Moraine_Lake'];
+let now = 0, timer;
+heroes.forEach((a, i) => {
+  used.add(a);
+  const s = document.createElement('div'); s.className = 'slide' + (i ? '' : ' on'); $('hero').prepend(s);
+  source(a, 1280).then(src => { if (src) s.style.backgroundImage = `url("${src}")`; });
+  const t = document.createElement('button'); t.textContent = nice(a); t.className = i ? '' : 'on';
+  t.onclick = () => show(i); $('thumbs').append(t);
+  s.dataset.i = i;
+});
+function show(i) {
+  now = i;
+  document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === i));
+  [...$('thumbs').children].forEach((t, n) => t.classList.toggle('on', n === i));
+  $('place').textContent = nice(heroes[i]).toUpperCase();
+  clearInterval(timer); timer = setInterval(() => show((now + 1) % heroes.length), 5000);
+}
+show(0);
+
+// moving film strips (list doubled so the loop has no gap)
+[['s1', ['Hawa_Mahal', 'Eiffel_Tower', 'Angkor_Wat', 'Petra', 'Colosseum', 'Golden_Gate_Bridge', 'Mysore_Palace', 'Uluru']],
+ ['s2', ['Golden_Temple', 'Sydney_Opera_House', 'Cappadocia', 'Venice', 'Tower_Bridge', 'Chichen_Itza', 'Amber_Fort', 'Matterhorn']]]
+  .forEach(([id, list]) => [...list, ...list].forEach(a => $(id).append(photo('div', a))));
+
+[['Mountains', 'Matterhorn'], ['Beaches', 'Bora_Bora'], ['Heritage', 'Hampi'], ['Backwaters', 'Kerala_backwaters'], ['Wild', 'Serengeti_National_Park'], ['Snow', 'Aurora']].forEach(([mood, a], i) => {
+  const b = photo('button', a, i ? '' : 'on');
+  b.innerHTML = `<span>${mood}</span>`; b.type = 'button';
+  b.onclick = b.onmouseenter = () => [...$('fan').children].forEach(x => x.classList.toggle('on', x === b));
+  $('fan').append(b);
+});
+
+// destinations: article, area, days, sample price
+const places = [
+  ['Taj_Mahal', 'India', 3, 12999], ['Alappuzha', 'India', 4, 18499], ['Munnar', 'India', 4, 16999], ['Pangong_Tso', 'India', 7, 34999], ['Hampi', 'India', 3, 11499], ['Dal_Lake', 'India', 6, 29999], ['Hawa_Mahal', 'India', 4, 15999], ['Golden_Temple', 'India', 3, 10999],
+  ['Santorini', 'Europe', 6, 124999], ['Eiffel_Tower', 'Europe', 5, 109999], ['Venice', 'Europe', 5, 114999], ['Neuschwanstein_Castle', 'Europe', 6, 119999],
+  ['Mount_Fuji', 'Asia', 7, 134999], ['Angkor_Wat', 'Asia', 5, 64999], ['Ha_Long_Bay', 'Asia', 5, 59999], ['Marina_Bay_Sands', 'Asia', 4, 69999],
+  ['Machu_Picchu', 'Far away', 9, 239999], ['Moraine_Lake', 'Far away', 8, 199999], ['Sydney_Opera_House', 'Far away', 8, 184999], ['Victoria_Falls', 'Far away', 7, 174999]
+];
+const rupees = n => '₹' + n.toLocaleString('en-IN');
+let trip = [];
+try { trip = JSON.parse(localStorage.getItem('postcard-trip')) || []; } catch {}
+
+const tickets = places.map(([a, area, days, price]) => {
+  const c = document.createElement('article'); c.className = 'ticket';
+  c.append(photo('div', a));
+  c.insertAdjacentHTML('beforeend', `<div class="stub"><h3>${nice(a)}</h3><small>${area} · ${days} days · from ${rupees(price)}</small><button></button></div>`);
+  c.querySelector('.stub button').onclick = () => { trip = trip.includes(a) ? trip.filter(x => x !== a) : [...trip, a]; draw(); };
+  $('tickets').append(c);
+  return { a, area, days, price, c };
+});
+['All', 'India', 'Europe', 'Asia', 'Far away'].forEach((t, i) => {
+  const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', i === 0);
+  b.onclick = () => { [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b)); tickets.forEach(p => p.c.hidden = t !== 'All' && p.area !== t); };
+  $('filters').append(b);
+});
+function draw() {
+  try { localStorage.setItem('postcard-trip', JSON.stringify(trip)); } catch {}
+  const chosen = tickets.filter(p => trip.includes(p.a));
+  tickets.forEach(p => { const b = p.c.querySelector('.stub button'), on = trip.includes(p.a); b.textContent = on ? '✓ In my trip (remove)' : 'Add to my trip'; b.classList.toggle('added', on); });
+  $('count').textContent = chosen.length;
+  $('stops').innerHTML = chosen.length ? '' : '<p>No stops yet. Add a place you love.</p>';
+  chosen.forEach(p => {
+    const d = document.createElement('div'); d.className = 'stop';
+    d.innerHTML = `<span><b>${nice(p.a)}</b><br>${p.days} days · ${rupees(p.price)}</span><button>Remove</button>`;
+    d.querySelector('button').onclick = () => { trip = trip.filter(x => x !== p.a); draw(); };
+    $('stops').append(d);
+  });
+  if (chosen.length) $('stops').insertAdjacentHTML('beforeend', `<p style="padding:14px 0"><b>${chosen.reduce((s, p) => s + p.days, 0)} days · about ${rupees(chosen.reduce((s, p) => s + p.price, 0))}</b></p>`);
+}
+$('openTrip').onclick = () => $('trip').classList.add('open');
+$('closeTrip').onclick = () => $('trip').classList.remove('open');
+$('form').onsubmit = e => {
+  e.preventDefault();
+  $('msg').textContent = trip.length ? `Lovely, ${$('name').value}! This is a demo, so nothing was booked.` : 'Add at least one place first.';
+};
+draw();
+
+// photo wall with a large viewer
+const wall = ['Neuschwanstein_Castle', 'Jaisalmer_Fort', 'Great_Wall_of_China', 'Statue_of_Liberty', 'Mont-Saint-Michel', 'Kiyomizu-dera', 'Burj_Khalifa', 'Sagrada_Família', 'Niagara_Falls', 'Plitvice_Lakes_National_Park', 'Meenakshi_Temple', 'Hot_air_balloon', 'Borobudur', 'Christ_the_Redeemer_(statue)', 'Qutb_Minar', 'Big_Ben', 'Giza_pyramid_complex', 'Gateway_of_India', 'Charminar', 'Konark_Sun_Temple', 'Mysore_Palace', 'Leaning_Tower_of_Pisa', 'Acropolis_of_Athens', 'Grand_Canyon'];
+let at = 0;
+async function view(i) {
+  at = (i + wall.length) % wall.length;
+  const a = wall[at], src = await source(a, 1280);
+  if (!src) return;
+  $('big').src = src; $('big').alt = $('caption').textContent = nice(a);
+  if (!$('box').open) $('box').showModal();
+}
+wall.forEach((a, i) => {
+  const b = photo('button', a, 'natural'); b.type = 'button'; b.style.height = 200 + (i % 3) * 70 + 'px';
+  b.setAttribute('aria-label', 'View ' + nice(a)); b.onclick = () => view(i); $('wall').append(b);
+});
+$('prev').onclick = () => view(at - 1); $('next').onclick = () => view(at + 1); $('closeBox').onclick = () => $('box').close();
+used.forEach(a => $('credits').insertAdjacentHTML('beforeend', `<a href="https://en.wikipedia.org/wiki/${a}" target="_blank" rel="noopener">${nice(a)}</a> `));
+</script>
+</body>
+</html>
